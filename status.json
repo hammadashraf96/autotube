@@ -1,7 +1,6 @@
 {
- "updated": "2026-11-28 04:31 UTC",
+ "updated": "2026-11-29 02:44 UTC",
  "nights": [
-  "2026-11-13",
   "2026-11-14",
   "2026-11-15",
   "2026-11-16",
@@ -14,11 +13,11 @@
   "2026-11-23",
   "2026-11-24",
   "2026-11-25",
-  "2026-11-26"
+  "2026-11-26",
+  "2026-11-27"
  ],
  "ran": [
   true,
-  true,
   false,
   false,
   true,
@@ -30,7 +29,8 @@
   true,
   true,
   true,
-  false
+  false,
+  true
  ],
  "uptime_pct": 57,
  "channels": [
@@ -40,7 +40,6 @@
    "status": "active",
    "nights": [
     true,
-    true,
     false,
     false,
     false,
@@ -52,7 +51,8 @@
     true,
     true,
     false,
-    false
+    false,
+    true
    ],
    "last_upload": {
     "date": "2026-11-27",
@@ -65,7 +65,6 @@
    "handle": "@Coinwise-Sketch",
    "status": "active",
    "nights": [
-    true,
     false,
     false,
     false,
@@ -78,7 +77,8 @@
     true,
     true,
     false,
-    false
+    false,
+    true
    ],
    "last_upload": {
     "date": "2026-11-27",
@@ -92,7 +92,6 @@
    "status": "active",
    "nights": [
     true,
-    true,
     false,
     false,
     true,
@@ -104,7 +103,8 @@
     true,
     false,
     true,
-    false
+    false,
+    true
    ],
    "last_upload": {
     "date": "2026-11-27",
