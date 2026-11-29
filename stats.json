@@ -1,29 +1,29 @@
 {
- "updated": "2026-11-29 08:50 UTC",
+ "updated": "2026-11-29 14:36 UTC",
  "totals": {
-  "videos": 62,
-  "views": 519,
+  "videos": 65,
+  "views": 522,
   "subscribers": 6
  },
  "channels": [
   {
    "name": "The Minds Sketch",
    "handle": "@the-minds-sketch",
-   "videos": 24,
-   "views": 257,
+   "videos": 25,
+   "views": 260,
    "subscribers": 2
   },
   {
    "name": "Coinwise Sketch",
    "handle": "@Coinwise-Sketch",
-   "videos": 21,
+   "videos": 22,
    "views": 75,
    "subscribers": 1
   },
   {
    "name": "Tiny Streak",
    "handle": "@tinystreak",
-   "videos": 17,
+   "videos": 18,
    "views": 187,
    "subscribers": 3
   }
