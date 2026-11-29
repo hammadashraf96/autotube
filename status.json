@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29 08:50 UTC",
+ "updated": "2026-11-29 14:36 UTC",
  "nights": [
   "2026-11-15",
   "2026-11-16",
@@ -30,9 +30,9 @@
   true,
   false,
   true,
-  false
+  true
  ],
- "uptime_pct": 50,
+ "uptime_pct": 57,
  "channels": [
   {
    "name": "The Minds Sketch",
@@ -52,12 +52,12 @@
     false,
     false,
     true,
-    false
+    true
    ],
    "last_upload": {
-    "date": "2026-11-27",
-    "title": "The Psychology of Motivation: Why It Fades and How to Keep Going",
-    "url": "https://youtu.be/gIJIo4J6Ljw"
+    "date": "2026-11-29",
+    "title": "Every Defense Mechanism Explained: How Your Mind Protects You From Pain",
+    "url": "https://youtu.be/oEtBQS-wVrY"
    }
   },
   {
@@ -78,12 +78,12 @@
     false,
     false,
     true,
-    false
+    true
    ],
    "last_upload": {
-    "date": "2026-11-27",
-    "title": "How Bonds Work: Lending Your Money and Why Prices Move \u00b7 The Bond",
-    "url": "https://youtu.be/LnQ3CkKK5MI"
+    "date": "2026-11-29",
+    "title": "How a Mortgage Works: What You Really Pay for a Home \u00b7 The Mortgage",
+    "url": "https://youtu.be/YN65IsupFGs"
    }
   },
   {
@@ -104,12 +104,12 @@
     true,
     false,
     true,
-    false
+    true
    ],
    "last_upload": {
-    "date": "2026-11-27",
-    "title": "Twelve Small Hellos | A Tiny Streak Film",
-    "url": "https://youtu.be/1uDLfMf_MgY"
+    "date": "2026-11-29",
+    "title": "Say It Out Loud | A Tiny Streak Film",
+    "url": "https://youtu.be/KT9_c8bH4GU"
    }
   }
  ],
