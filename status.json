@@ -1,7 +1,6 @@
 {
- "updated": "2026-11-29 02:44 UTC",
+ "updated": "2026-11-29 08:50 UTC",
  "nights": [
-  "2026-11-14",
   "2026-11-15",
   "2026-11-16",
   "2026-11-17",
@@ -14,10 +13,10 @@
   "2026-11-24",
   "2026-11-25",
   "2026-11-26",
-  "2026-11-27"
+  "2026-11-27",
+  "2026-11-28"
  ],
  "ran": [
-  true,
   false,
   false,
   true,
@@ -30,16 +29,16 @@
   true,
   true,
   false,
-  true
+  true,
+  false
  ],
- "uptime_pct": 57,
+ "uptime_pct": 50,
  "channels": [
   {
    "name": "The Minds Sketch",
    "handle": "@the-minds-sketch",
    "status": "active",
    "nights": [
-    true,
     false,
     false,
     false,
@@ -52,7 +51,8 @@
     true,
     false,
     false,
-    true
+    true,
+    false
    ],
    "last_upload": {
     "date": "2026-11-27",
@@ -67,7 +67,6 @@
    "nights": [
     false,
     false,
-    false,
     true,
     false,
     false,
@@ -78,7 +77,8 @@
     true,
     false,
     false,
-    true
+    true,
+    false
    ],
    "last_upload": {
     "date": "2026-11-27",
@@ -91,7 +91,6 @@
    "handle": "@tinystreak",
    "status": "active",
    "nights": [
-    true,
     false,
     false,
     true,
@@ -104,7 +103,8 @@
     false,
     true,
     false,
-    true
+    true,
+    false
    ],
    "last_upload": {
     "date": "2026-11-27",
