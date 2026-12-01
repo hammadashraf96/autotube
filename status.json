@@ -1,7 +1,6 @@
 {
- "updated": "2026-12-01 07:07 UTC",
+ "updated": "2026-12-01 11:10 UTC",
  "nights": [
-  "2026-11-16",
   "2026-11-17",
   "2026-11-18",
   "2026-11-19",
@@ -14,10 +13,10 @@
   "2026-11-26",
   "2026-11-27",
   "2026-11-28",
-  "2026-11-29"
+  "2026-11-29",
+  "2026-11-30"
  ],
  "ran": [
-  false,
   true,
   false,
   true,
@@ -30,9 +29,10 @@
   false,
   true,
   true,
-  false
+  false,
+  true
  ],
- "uptime_pct": 57,
+ "uptime_pct": 64,
  "channels": [
   {
    "name": "The Minds Sketch",
@@ -42,7 +42,6 @@
     false,
     false,
     false,
-    false,
     true,
     false,
     false,
@@ -52,12 +51,13 @@
     false,
     true,
     true,
-    false
+    false,
+    true
    ],
    "last_upload": {
-    "date": "2026-11-29",
-    "title": "Every Defense Mechanism Explained: How Your Mind Protects You From Pain",
-    "url": "https://youtu.be/oEtBQS-wVrY"
+    "date": "2026-12-01",
+    "title": "How to Read People: What Body Language Really Shows",
+    "url": "https://youtu.be/raIARdz0yls"
    }
   },
   {
@@ -65,7 +65,6 @@
    "handle": "@Coinwise-Sketch",
    "status": "active",
    "nights": [
-    false,
     true,
     false,
     false,
@@ -78,12 +77,13 @@
     false,
     true,
     true,
-    false
+    false,
+    true
    ],
    "last_upload": {
-    "date": "2026-11-29",
-    "title": "How a Mortgage Works: What You Really Pay for a Home \u00b7 The Mortgage",
-    "url": "https://youtu.be/YN65IsupFGs"
+    "date": "2026-12-01",
+    "title": "How Tax Refunds Work: Why a Big Refund Isn't Free Money \u00b7 The Refund",
+    "url": "https://youtu.be/OQjJu49AaQE"
    }
   },
   {
@@ -91,7 +91,6 @@
    "handle": "@tinystreak",
    "status": "active",
    "nights": [
-    false,
     true,
     false,
     true,
@@ -104,12 +103,13 @@
     false,
     true,
     true,
-    false
+    false,
+    true
    ],
    "last_upload": {
-    "date": "2026-11-29",
-    "title": "Say It Out Loud | A Tiny Streak Film",
-    "url": "https://youtu.be/KT9_c8bH4GU"
+    "date": "2026-12-01",
+    "title": "Yes to Everyone | A Tiny Streak Film",
+    "url": "https://youtu.be/spIgy6Zr9A8"
    }
   }
  ],
