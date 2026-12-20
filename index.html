@@ -312,17 +312,17 @@ fetch('status.json', {cache: 'no-store'}).then((r) => r.ok ? r.json() : null).th
 	const e = (x) => String(x ?? '').replace(/[&<>"]/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 	const nightsRan = d.ran.filter(Boolean).length;
 	const lastDay = d.channels.map((c) => c.last_upload ? c.last_upload.date : '').sort().pop();
-	// no run in the whole window means the nightly run is switched off, not failing
+	// no run in the whole window: show when the channels last got new videos instead of 0% uptime
 	document.getElementById('st-stats').innerHTML = (nightsRan
 		? `<div class="stat"><b>${d.uptime_pct}%</b><span>nightly uptime (${nightsRan} of the last ${d.nights.length} nights ran)</span></div>`
-		: `<div class="stat"><b>Paused</b><span>the nightly run is off${lastDay ? `, last videos on ${e(lastDay)}` : ''}</span></div>`)
+		: `<div class="stat"><b>Last updated</b><span>${lastDay ? `on ${new Date(lastDay + 'T12:00:00').toLocaleDateString('en-US', {year: 'numeric', month: 'long', day: 'numeric'})}, when the newest videos went public` : 'no public videos yet'}</span></div>`)
 		+ `<div class="stat"><b>${d.channels.reduce((n, c) => n + c.nights.filter(Boolean).length, 0)}</b><span>public videos published in ${d.nights.length} nights</span></div>`
 		+ `<div class="stat"><b>${d.checks && d.checks.last_run ? e(d.checks.last_run) : '—'}</b><span>last daily check${d.checks && d.checks.disk ? `, disk ${e(d.checks.disk)}, security ${e(d.checks.security)}` : ''}</span></div>`;
 	const fmt = (iso) => new Date(iso + 'T12:00:00').toLocaleDateString(undefined, {month: 'short', day: 'numeric'});
 	document.getElementById('st-grid').innerHTML = `<div class="st-row"><span></span><div class="st-dots st-head">${d.nights.map((n, i) => `<span title="${e(n)}">${i % 3 ? '' : fmt(n)}</span>`).join('')}</div></div>`
 		+ d.channels.map((c) => `<div class="st-row"><b>${e(c.name)}</b><div class="st-dots">${c.nights.map((on, i) => `<i class="${on ? 'on' : ''}" title="night of ${e(d.nights[i])}: ${on ? 'published' : 'no new public video'}"></i>`).join('')}</div></div>`).join('');
 	document.getElementById('st-last').innerHTML = d.channels.filter((c) => c.last_upload).map((c) => `<a class="vid" href="${e(c.last_upload.url)}" target="_blank" rel="noopener"><span><small>${e(c.name)}, ${e(c.last_upload.date)}</small>${e(c.last_upload.title)}</span></a>`).join('');
-	document.getElementById('st-updated').textContent = `Updated ${d.updated}.`;
+	document.getElementById('st-updated').textContent = `Logs checked ${d.updated}.`;
 }).catch(() => {});
 // radar tab (radar.json, refreshed with the stats by tools/site.py: tools/radar.py export): mine vs competitors
 fetch('radar.json', {cache: 'no-store'}).then((r) => r.ok ? r.json() : null).then((d) => {
