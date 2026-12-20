@@ -180,7 +180,7 @@ like now, how the characters changed, and every public video so far.</p>
 <section class="panel" id="status" role="tabpanel" aria-labelledby="t-status" hidden>
 <div class="container">
 <h2>Status</h2>
-<p>Every night AutoTube makes one new video per active channel. This page shows whether each night’s run published, and
+<p id="st-lead">When the nightly run is on, AutoTube makes one new video per active channel. This page shows which nights published, and
 the latest public video on each channel. It is updated automatically from the operator’s logs.</p>
 <div class="stats" id="st-stats"></div>
 <div data-pick="Status">
@@ -311,7 +311,11 @@ fetch('status.json', {cache: 'no-store'}).then((r) => r.ok ? r.json() : null).th
 	if (!d) return;
 	const e = (x) => String(x ?? '').replace(/[&<>"]/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 	const nightsRan = d.ran.filter(Boolean).length;
-	document.getElementById('st-stats').innerHTML = `<div class="stat"><b>${d.uptime_pct}%</b><span>nightly uptime (${nightsRan} of the last ${d.nights.length} nights ran)</span></div>`
+	const lastDay = d.channels.map((c) => c.last_upload ? c.last_upload.date : '').sort().pop();
+	// no run in the whole window means the nightly run is switched off, not failing
+	document.getElementById('st-stats').innerHTML = (nightsRan
+		? `<div class="stat"><b>${d.uptime_pct}%</b><span>nightly uptime (${nightsRan} of the last ${d.nights.length} nights ran)</span></div>`
+		: `<div class="stat"><b>Paused</b><span>the nightly run is off${lastDay ? `, last videos on ${e(lastDay)}` : ''}</span></div>`)
 		+ `<div class="stat"><b>${d.channels.reduce((n, c) => n + c.nights.filter(Boolean).length, 0)}</b><span>public videos published in ${d.nights.length} nights</span></div>`
 		+ `<div class="stat"><b>${d.checks && d.checks.last_run ? e(d.checks.last_run) : '—'}</b><span>last daily check${d.checks && d.checks.disk ? `, disk ${e(d.checks.disk)}, security ${e(d.checks.security)}` : ''}</span></div>`;
 	const fmt = (iso) => new Date(iso + 'T12:00:00').toLocaleDateString(undefined, {month: 'short', day: 'numeric'});
