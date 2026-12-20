@@ -126,7 +126,7 @@ table { width: 100%; border-collapse: collapse; font-size: var(--text-md); } th,
 .doc main { max-width: 800px; margin: var(--space-2xl) auto; padding: var(--space-2xl); background: var(--color-paper-3); box-shadow: var(--shadow-sheet); } .doc h1 { font-size: clamp(2.75rem, 7vw, 4.75rem); margin-bottom: var(--space-md); } .doc h2 { font-size: 2rem; margin: var(--space-xl) 0 var(--space-xs); } .doc li { margin-bottom: var(--space-xs); } .doc footer { display: flex; flex-wrap: wrap; gap: var(--space-sm) var(--space-lg); margin-top: var(--space-2xl); }
 
 @media (max-width: 60rem) {
-  .hero, .sec-top { grid-template-columns: minmax(0, 1fr); } .hero { min-height: 0; } .hero > .note { grid-column: 1; justify-self: start; } .bar { flex-wrap: wrap; gap: 0; } .brand { display: none; } .foot .brand { display: block; } .tabs { margin-left: 0; width: 100%; } .tabs button { min-height: 48px; }
+  .hero, .sec-top { grid-template-columns: minmax(0, 1fr); } .hero { min-height: 0; } .hero > .note { grid-column: 1; justify-self: start; } .bar { flex-wrap: wrap; gap: 0; } .brand { display: none; } .foot .brand { display: block; } .tabs { margin-left: 0; width: 100%; } .tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); } .tabs button { min-height: 44px; padding: 0; font-size: var(--text-sm); }
   .channels, .sec { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 47rem) {
@@ -134,3 +134,30 @@ table { width: 100%; border-collapse: collapse; font-size: var(--text-md); } th,
   .channel, .miles, .st-grid { padding: var(--space-lg) var(--space-md); } .st-row { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); } .flyer { padding: var(--space-sm) var(--space-md); } .flyer .big b { font-size: 3rem; } .wall { aspect-ratio: 1; } .w1 { width: 84%; } .w2 { width: 70%; top: 28%; } .w3 { width: 62%; bottom: 14%; }
   .doc main { margin: 0; padding: var(--space-xl) var(--space-md); }
 }
+
+/* Pages: one per tab, each about a screen tall */
+.next { margin-top: var(--space-xl); }
+
+/* Pickers: choose one, see one */
+[data-pick] { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); margin-top: var(--space-xl); }
+[data-pick] > [hidden] { display: none; }
+.pick-tabs { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.pick-tabs button { min-height: 44px; padding: var(--space-xs) var(--space-md); font-size: var(--text-sm); text-align: left; cursor: pointer; }
+.pick-tabs button[hidden] { display: none; }
+@media (min-width: 60.01rem) {
+  .side.picked { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-2xl); align-items: start; }
+  .side > .pick-tabs { flex-direction: column; gap: 0; }
+  .side > .pick-tabs button { min-height: 52px; font-size: var(--text-md); }
+}
+
+body:not(.doc) { display: flex; flex-direction: column; min-height: 100svh; } body:not(.doc) main { flex: 1 0 auto; width: 100%; } .next { margin-top: var(--space-2xl); } .next .btn { background: var(--color-paper-3); }
+.inner[data-pick] { margin-top: var(--space-lg); gap: var(--space-lg); }
+.pick-tabs button { border: 0; background: var(--color-paper-3); color: var(--color-ink); font-size: var(--text-md); font-weight: 500; box-shadow: var(--shadow-card); }
+.pick-tabs button:hover { text-decoration: underline; text-underline-offset: .25em; } .pick-tabs button:active { background: var(--color-rule-2); }
+.pick-tabs button[aria-selected="true"] { background: var(--color-ink); color: var(--color-paper-3); }
+.inner > .pick-tabs button { background: none; box-shadow: none; padding-inline: var(--space-sm); } .inner > .pick-tabs button[aria-selected="true"] { background: none; color: var(--color-ink); box-shadow: inset 0 -3px var(--color-ink); }
+.inner [data-name] > p { margin-bottom: var(--space-lg); } .inner img.sheet { margin-top: 0; }
+#evo-videos h3, #rd-niches [data-name] > h3 { margin: 0 0 var(--space-lg); } .side .sec { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
+@media (min-width: 60.01rem) { .side > .pick-tabs { gap: var(--space-xs); } }
+.panel { scroll-margin-top: 320px; } #st-updated, #rd-updated { margin-top: var(--space-lg); }
+#overview .container > h2 { margin-top: var(--space-2xl); font-size: var(--text-section); } .foot { margin-top: var(--space-3xl); padding-block: var(--space-xl); }
