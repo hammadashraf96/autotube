@@ -61,3 +61,7 @@ so hand-made changes here (like this README) are safe.
 | `SECURITY.md` | How to report a security problem privately |
 
 <sub>No credentials, user data or pipeline code are stored in this repository.</sub>
+
+## Site design
+
+The page in `index.html` and `style.css` uses a theme adapted from Paste-up in [Hallmark](https://github.com/Nutlope/hallmark) (MIT) and a token scale after [Astryx](https://github.com/meta/astryx) (MIT). The line drawing is [Hairline](https://github.com/lucasmarkes/hairline) (MIT, license in `vendor/`). Fonts are self-hosted (SIL Open Font License).

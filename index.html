@@ -5,87 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AutoTube</title>
 <meta name="description" content="AutoTube publishes the owner's animated explainers and short films to their own YouTube channels: The Minds Sketch, Coinwise Sketch and Tiny Streak.">
-<style>
-:root{--bg:#fff;--fg:#1d1d1f;--muted:#5f5f66;--card:#f6f3ec;--line:#e4dfd3;--accent:#0b6b6b}
-@media (prefers-color-scheme:dark){:root{--bg:#141319;--fg:#e8e1d4;--muted:#a9a39a;--card:#1f1d25;--line:#2e2b34;--accent:#8fc7bf}}
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;color:var(--fg);background:var(--bg)}
-main{max-width:1040px;margin:0 auto;padding:40px 16px 56px}
-h1{font-size:2.2em;margin:0 0 4px}
-h2{font-size:1.4em;margin:48px 0 6px}
-h3{margin:0 0 2px;font-size:1.05em}
-p{margin:0 0 12px}
-a{color:var(--accent)}
-.lead{color:var(--muted);font-size:1.1em;max-width:720px}
-.channels{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:16px}
-.channel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
-.channel .head{display:flex;align-items:center;gap:12px;margin-bottom:8px}
-.channel .head img{width:48px;height:48px;border-radius:50%;flex:none}
-.channel .head h3{margin:0}
-.tag{display:inline-block;font-size:.78em;padding:1px 8px;border-radius:999px;background:var(--line);color:var(--muted);margin-left:6px;vertical-align:2px}
-.cast{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;margin-top:16px}
-figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-figure img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
-figcaption{padding:10px 12px 12px;font-size:.92em;color:var(--muted)}
-figcaption b{display:block;color:var(--fg);font-size:1.05em}
-.looks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:10px 0 22px}
-.looks figure img{aspect-ratio:16/9}
-.sheet{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);margin-top:12px}
-.note{color:var(--muted);font-size:.95em}
-.rd-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:8px 0 28px}
-.rd-grid h4{margin:10px 0 4px}
-@media (max-width:760px){.rd-grid{grid-template-columns:1fr}}
-.rd-grid table{width:100%;border-collapse:collapse;font-size:.88em}
-.rd-grid th,.rd-grid td{text-align:left;padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:top}
-.rd-grid th{color:var(--muted);font-weight:600;font-size:.85em}
-.rd-grid .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.rd-wrap{overflow-x:auto}
-footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:.92em;color:var(--muted)}
-.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:22px 0 8px;border-bottom:1px solid var(--line)}
-.tabs button{font:inherit;font-weight:600;background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;color:var(--muted);cursor:pointer}
-.tabs button[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--accent)}
-.panel[hidden]{display:none}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.stat b{display:block;font-size:1.7em;line-height:1.1}
-.stat span{color:var(--muted);font-size:.9em}
-.nums{display:flex;gap:14px;margin:6px 0 10px;color:var(--muted);font-size:.9em}
-.nums b{color:var(--fg)}
-.diagram{display:block;width:100%;height:auto;background:#fff;border-radius:14px;border:1px solid var(--line);padding:10px;margin-top:12px}
-.evo-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 18px}
-.evo-pair figure img,.evo-three figure img{aspect-ratio:16/9}
-.evo-three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:10px 0 18px}
-.evo-pip{display:grid;grid-template-columns:repeat(2,minmax(0,220px));gap:14px;margin:10px 0 18px}
-.miles{list-style:none;padding:0;margin:10px 0 0;border-left:3px solid var(--line)}
-.miles li{position:relative;padding:4px 0 10px 18px}
-.miles li::before{content:"";position:absolute;left:-8px;top:11px;width:13px;height:13px;border-radius:50%;background:var(--accent)}
-.miles time{font-weight:700;margin-right:6px}
-.miles .ch{color:var(--muted);font-size:.9em}
-.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin-top:10px}
-.vid{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.vid img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
-.vid span{display:block;padding:8px 10px 10px;font-size:.86em;line-height:1.35}
-.vid small{display:block;color:var(--muted);margin-bottom:2px}
-.st-grid{display:grid;gap:6px;margin:8px 0 18px}
-.st-row{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center}
-.st-dots{display:grid;grid-template-columns:repeat(14,minmax(0,22px));gap:6px}
-.st-dots i{display:block;aspect-ratio:1;border-radius:50%;border:2px solid var(--accent)}
-.st-dots i.on{background:var(--accent)}
-.st-head{color:var(--muted);font-size:.8em}
-@media (max-width:560px){.st-row{grid-template-columns:1fr}}
-.sec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:14px;margin:12px 0 22px}
-.sec div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.sec h3{margin:0 0 6px;font-size:1.02em}
-.sec p{margin:0;color:var(--muted);font-size:.93em}
-@media (max-width:560px){.stats{grid-template-columns:1fr}.evo-three{grid-template-columns:1fr}.evo-pair{grid-template-columns:1fr}}
-</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23eaf52f'/%3E%3Cpath d='M11 8l13 8-13 8z' fill='%23130f0b'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/league-gothic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=1">
 </head>
 <body>
-<main>
-<h1>AutoTube</h1>
-<p class="lead">AutoTube is a private tool its owner uses to make animated explainers and short films and publish them to their own YouTube channels. It is not offered to the public and does not access anyone else's account.</p>
-
-<div class="tabs" role="tablist">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top container"><div class="bar">
+<p class="brand">AutoTube</p>
+<div class="tabs" role="tablist" aria-label="Sections">
 	<button role="tab" id="t-overview" aria-controls="overview" aria-selected="true">Overview</button>
 	<button role="tab" id="t-how" aria-controls="how" aria-selected="false">How it works</button>
 	<button role="tab" id="t-evolution" aria-controls="evolution" aria-selected="false">Evolution</button>
@@ -94,31 +22,45 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-si
 	<button role="tab" id="t-security" aria-controls="security" aria-selected="false">Security</button>
 	<button role="tab" id="t-versions" aria-controls="versions" aria-selected="false">Versions</button>
 </div>
-
+</div></header>
+<main id="main">
 <section class="panel" id="overview" role="tabpanel" aria-labelledby="t-overview">
-<div class="stats" id="stats" hidden>
-	<div class="stat"><b id="s-videos">–</b><span>public videos</span></div>
-	<div class="stat"><b id="s-views">–</b><span>views</span></div>
-	<div class="stat"><b id="s-subs">–</b><span>subscribers</span></div>
+<div class="hero container">
+<div class="hero-text">
+<h1>AutoTube</h1>
+<p class="lead">A private tool its owner uses to make animated explainers and short films and publish them to their own YouTube channels. It is not offered to the public and does not access anyone else’s account.</p>
+<a class="btn btn--primary" href="#channels">See the channels</a>
+</div>
+<div class="wall">
+	<img class="sheet w1" src="img/style_collage_talk.jpg" width="960" height="540" alt="The Minds Sketch: two sticker characters on a yellow torn-paper sheet" fetchpriority="high">
+	<img class="sheet w2" src="img/style_editorial_towers.jpg" width="960" height="540" alt="Coinwise Sketch: two coin towers on a cream desk">
+	<img class="sheet w3" src="img/tiny_streak_preview.jpg" width="960" height="540" alt="Tiny Streak: Pip reading at his desk at night under the lamp, day 31">
+	<div class="flyer" id="stats" hidden>
+		<p class="big"><b id="s-videos">0</b> public videos</p>
+		<p><b id="s-views">0</b> views</p>
+		<p><b id="s-subs">0</b> subscribers</p>
+	</div>
 </div>
 <p class="note" id="s-updated" hidden></p>
+</div>
 
-<h2>The channels</h2>
+<div class="container">
+<h2 id="channels">The channels</h2>
 <div class="channels">
 	<div class="channel"><div class="head"><img src="img/logo_minds_sketch.png" alt=""><h3>The Minds Sketch</h3></div><div class="nums" data-channel="The Minds Sketch"></div><p>Psychology as a paper collage: torn paper, sticker characters and newsprint clippings explain why we procrastinate, overthink, and how to change it.</p><a href="https://www.youtube.com/@the-minds-sketch">youtube.com/@the-minds-sketch</a></div>
 	<div class="channel"><div class="head"><img src="img/logo_coinwise.png" alt=""><h3>Coinwise Sketch</h3></div><div class="nums" data-channel="Coinwise Sketch"></div><p>Everyday money on an editorial desk: documents, stamps and coin towers, with Nora, Walt, Sam and Leo living each lesson. Inflation, debt, index funds and the tricks that make us spend more than we plan.</p><a href="https://www.youtube.com/@Coinwise-Sketch">youtube.com/@Coinwise-Sketch</a></div>
-	<div class="channel"><div class="head"><img src="img/logo_tiny_streak.png" alt=""><h3>Tiny Streak<span class="tag">new</span></h3></div><div class="nums" data-channel="Tiny Streak"></div><p>Wordless animated short films about building habits and beating the urges that pull us back: a small character, a day counter, one small step at a time. First film: <a href="https://youtu.be/oStvR1ZWPI0">One Page a Day</a>.</p><a href="https://www.youtube.com/@tinystreak">youtube.com/@tinystreak</a></div>
-	<div class="channel"><div class="head"><img src="img/logo_stick_it_out.png" alt=""><h3>Outlasted It<span class="tag">new</span></h3></div><div class="nums" data-channel="Outlasted It"></div><p>Real disasters and real survivals, day by day, told with stickmen. Kit, 12, keeps a notebook of every day while the Hale family lives through a blackout, a heat dome or a flood, with every event grounded in a real, cited case. First episode: <a href="https://youtu.be/dS7mmFPQdVQ">The Power Goes Out for 30 Days in Winter</a>.</p><a href="https://www.youtube.com/@OutlastedIt">youtube.com/@OutlastedIt</a></div>
+	<div class="channel"><div class="head"><img src="img/logo_tiny_streak.png" alt=""><h3>Tiny Streak <small>new</small></h3></div><div class="nums" data-channel="Tiny Streak"></div><p>Wordless animated short films about building habits and beating the urges that pull us back: a small character, a day counter, one small step at a time. First film: <a href="https://youtu.be/oStvR1ZWPI0">One Page a Day</a>.</p><a href="https://www.youtube.com/@tinystreak">youtube.com/@tinystreak</a></div>
+	<div class="channel"><div class="head"><img src="img/logo_stick_it_out.png" alt=""><h3>Outlasted It <small>new</small></h3></div><div class="nums" data-channel="Outlasted It"></div><p>Real disasters and real survivals, day by day, told with stickmen. Kit, 12, keeps a notebook of every day while the Hale family lives through a blackout, a heat dome or a flood, with every event grounded in a real, cited case. First episode: <a href="https://youtu.be/dS7mmFPQdVQ">The Power Goes Out for 30 Days in Winter</a>.</p><a href="https://www.youtube.com/@OutlastedIt">youtube.com/@OutlastedIt</a></div>
 </div>
 
 <h2>How the channels look</h2>
-<p class="note">The Minds Sketch is a paper collage: torn paper on bold colour sheets, sticker characters that act, clippings and ransom letters.</p>
+<div class="cast-head"><h3>The Minds Sketch</h3><p>A paper collage: torn paper on bold colour sheets, sticker characters that act, clippings and ransom letters.</p></div>
 <div class="looks">
 	<figure><img src="img/style_collage_talk.jpg" alt="Two sticker characters on a yellow torn-paper sheet with a newsprint speech clipping" loading="lazy"><figcaption><b>Characters talk</b>Sticker cut-outs with moods and talking mouths.</figcaption></figure>
 	<figure><img src="img/style_collage_keyidea.jpg" alt="Key idea on torn paper strips with a light bulb sticker" loading="lazy"><figcaption><b>Key ideas</b>Headlines on torn strips, the key line highlighted.</figcaption></figure>
 	<figure><img src="img/style_collage_kinetic.jpg" alt="Ransom-note words on a dark sheet" loading="lazy"><figcaption><b>Big moments</b>Ransom-note words that land one by one.</figcaption></figure>
 </div>
-<p class="note">Coinwise Sketch sits on an editorial desk: Fraunces headlines, documents and stamps, coin towers for amounts, and the cast's story scenes as framed cards.</p>
+<div class="cast-head"><h3>Coinwise Sketch</h3><p>An editorial desk: Fraunces headlines, documents and stamps, coin towers for amounts, and the cast’s story scenes as framed cards.</p></div>
 <div class="looks">
 	<figure><img src="img/style_editorial_towers.jpg" alt="Two coin towers comparing yearly growth on a cream grid desk" loading="lazy"><figcaption><b>Amounts as coins</b>Towers stack up while the numbers count.</figcaption></figure>
 	<figure><img src="img/style_editorial_story.jpg" alt="A framed story scene of Walt, Sam, Leo and Nora at dinner, taped to the desk" loading="lazy"><figcaption><b>The story, framed</b>Nora, Walt, Sam and Leo on cards on the desk.</figcaption></figure>
@@ -126,28 +68,27 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-si
 </div>
 
 <h2>Meet the characters</h2>
-<p class="note">Coinwise Sketch: four people who live through each episode's money lesson.</p>
+<div class="cast-head"><h3>Coinwise Sketch</h3><p>Four people who live through each episode’s money lesson.</p></div>
 <div class="cast">
 	<figure><img src="img/nora.jpg" alt="Nora, smiling at her desk at night" loading="lazy"><figcaption><b>Nora</b>Learning how money really works, one month at a time.</figcaption></figure>
-	<figure><img src="img/walt.jpg" alt="Walt, Nora's grandfather, delighted at the dinner table" loading="lazy"><figcaption><b>Walt</b>Nora's grandfather. Remembers paying in cash and the cost of waiting.</figcaption></figure>
+	<figure><img src="img/walt.jpg" alt="Walt, Nora's grandfather, delighted at the dinner table" loading="lazy"><figcaption><b>Walt</b>Nora’s grandfather. Remembers paying in cash and the cost of waiting.</figcaption></figure>
 	<figure><img src="img/sam.jpg" alt="Sam the baker behind his counter" loading="lazy"><figcaption><b>Sam</b>Runs the bakery. Sourdough starter, round prices, honest advice.</figcaption></figure>
-	<figure><img src="img/leo.jpg" alt="Leo, surprised, in his new flat" loading="lazy"><figcaption><b>Leo</b>Nora's friend, buying his first flat and learning the hard way.</figcaption></figure>
+	<figure><img src="img/leo.jpg" alt="Leo, surprised, in his new flat" loading="lazy"><figcaption><b>Leo</b>Nora’s friend, buying his first flat and learning the hard way.</figcaption></figure>
 </div>
-<p class="note" style="margin-top:20px">The Minds Sketch: simple characters who act out each idea.</p>
+<div class="cast-head"><h3>The Minds Sketch</h3><p>Simple characters who act out each idea.</p></div>
 <div class="cast">
 	<figure><img src="img/ms_teal.jpg" alt="Teal character, happy" loading="lazy"><figcaption><b>Teal</b>Usually the one who gets it right.</figcaption></figure>
 	<figure><img src="img/ms_purple.jpg" alt="Purple character, surprised" loading="lazy"><figcaption><b>Purple</b>Overthinks, worries, then figures it out.</figcaption></figure>
 	<figure><img src="img/ms_coral.jpg" alt="Coral character, excited with arms up" loading="lazy"><figcaption><b>Coral</b>All feelings, all at once.</figcaption></figure>
 </div>
 
-<p class="note" style="margin-top:20px">Tiny Streak: no narration. Pip mutters, the day counter tells the story, and a small warm light grows with every day kept.</p>
+<div class="cast-head"><h3>Tiny Streak</h3><p>No narration. Pip mutters, the day counter tells the story, and a small warm light grows with every day kept.</p></div>
 <div class="cast">
 	<figure><img src="img/pip.jpg" alt="Pip: dark messy hair, navy duffel coat and an orange scarf, smiling in the park next to a small duck" loading="lazy"><figcaption><b>Pip</b>Means well, gets distracted, mutters a lot. Starts again anyway. Lately he walks everywhere, with a duck.</figcaption></figure>
 	<figure><img src="img/glim.jpg" alt="The Glim, a small warm floating light beside a desk lamp" loading="lazy"><figcaption><b>The Glim</b>A tiny warm light: it grows with the streak and dims on a missed day.</figcaption></figure>
 </div>
-<img class="sheet" src="img/tiny_streak_preview.jpg" alt="Pip reading at his desk at night under the lamp, the Glim glowing, DAY 31 in the corner" loading="lazy" style="max-width:640px">
 
-<p class="note" style="margin-top:20px">Outlasted It: the Hale family lives through real disasters, day by day, in half-2D, half-3D sets.</p>
+<div class="cast-head"><h3>Outlasted It</h3><p>The Hale family lives through real disasters, day by day, in half-2D, half-3D sets.</p></div>
 <div class="cast">
 	<figure><img src="img/ol_kit.jpg" alt="Kit in his yellow raincoat with the hood up, smiling" loading="lazy"><figcaption><b>Kit</b>12, keeps a notebook of every day and tells the story.</figcaption></figure>
 	<figure><img src="img/ol_ana.jpg" alt="Ana, Kit's mum, dark hair in a bun, teal sweater" loading="lazy"><figcaption><b>Mum (Ana)</b>Plans ahead, counts the supplies, keeps everyone calm.</figcaption></figure>
@@ -162,20 +103,24 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-si
 <img class="sheet" src="img/mind_sketch_feelings.jpg" alt="Mind Sketch characters showing twelve feelings from happy to excited" loading="lazy">
 
 <h2>What AutoTube does</h2>
-<p>It uses the YouTube Data API and YouTube Analytics API to upload the owner's videos, set titles, descriptions, captions and thumbnails, and read view statistics for those channels.</p>
+<p>It uses the YouTube Data API and YouTube Analytics API to upload the owner’s videos, set titles, descriptions, captions and thumbnails, and read view statistics for those channels.</p>
 
+</div>
 </section>
 
 <section class="panel" id="how" role="tabpanel" aria-labelledby="t-how" hidden>
+<div class="container">
 <h2>How a video is made</h2>
 <p>Every video goes through the same path: a topic, a script and a scene plan that are approved, voices and previews,
 a render that only redoes what changed, and quality checks that must all pass before anything is uploaded. Yellow marks
 a point where the work stops for an approval.</p>
 <p class="note"><a href="img/how-it-works.svg" target="_blank" rel="noopener">Open the diagram full size</a></p>
 <img class="diagram" src="img/how-it-works.svg" alt="Flow: channels, how a video starts, write and plan with approval gates, make voices and previews with an approval gate, render in resumable chunks, quality checks in order, then upload per channel, analytics and a learning loop that feeds the next topics">
+</div>
 </section>
 
 <section class="panel" id="evolution" role="tabpanel" aria-labelledby="t-evolution" hidden>
+<div class="container">
 <h2>How the channels grew</h2>
 <p>Every channel started simple and changed as the videos came out. Here is what each looked like at the start and what it looks
 like now, how the characters changed, and every public video so far.</p>
@@ -207,43 +152,49 @@ like now, how the characters changed, and every public video so far.</p>
 <h2>Every video so far</h2>
 <p class="note" id="evo-updated" hidden></p>
 <div id="evo-videos"></div>
+</div>
 </section>
 
 <section class="panel" id="status" role="tabpanel" aria-labelledby="t-status" hidden>
+<div class="container">
 <h2>Status</h2>
-<p>Every night AutoTube makes one new video per active channel. This page shows whether each night's run published, and
-the latest public video on each channel. It is updated automatically from the operator's logs.</p>
+<p>Every night AutoTube makes one new video per active channel. This page shows whether each night’s run published, and
+the latest public video on each channel. It is updated automatically from the operator’s logs.</p>
 <div class="stats" id="st-stats"></div>
 <h3>The last 14 nights</h3>
-<p class="note">● published a public video that night &nbsp; ○ no new public video</p>
+<p class="note key"><i class="on"></i> published a public video that night <i></i> no new public video</p>
 <div id="st-grid" class="st-grid"></div>
 <h3>Latest public video per channel</h3>
 <div id="st-last" class="vids"></div>
 <p class="note" id="st-updated"></p>
+</div>
 </section>
 
 <section class="panel" id="radar" role="tabpanel" aria-labelledby="t-radar" hidden>
+<div class="container">
 <h2>Radar</h2>
 <p>Our own competitor research tool, built on the free YouTube Data API (<code>tools/radar.py</code>). Every day it records the
 subscribers and views of the channels we watch and their latest uploads. An <b>outlier</b> is a video with at least 3×
-the views of its own channel's typical long video, from the last 90 days. Each of our niches is shown in two parts: <b>mine</b> (our channel) and <b>competitors</b>,
+the views of its own channel’s typical long video, from the last 90 days. Each of our niches is shown in two parts: <b>mine</b> (our channel) and <b>competitors</b>,
 with the same numbers side by side. That is how we spot what is working, the way paid tools like vidIQ do. Growth appears once there is a week of daily snapshots.</p>
 <div class="stats" id="rd-stats"></div>
 <div id="rd-niches"></div>
 <p class="note" id="rd-updated"></p>
+</div>
 </section>
 
 <section class="panel" id="security" role="tabpanel" aria-labelledby="t-security" hidden>
-<h2>Security and safety</h2>
-<p>AutoTube runs on one computer owned by its operator. It makes videos for the operator's own channels and nothing else.
-These are the safeguards built into it.</p>
+<div class="container">
+<div class="sec-top"><div><h2>Security and safety</h2>
+<p>AutoTube runs on one computer owned by its operator. It makes videos for the operator’s own channels and nothing else.
+These are the safeguards built into it.</p></div><div class="figure-line" id="vault"></div></div>
 
 <h3>Accounts and access</h3>
 <div class="sec">
 <div><h3>One Google account per channel</h3><p>Every channel has its own Google account and its own Google Cloud project, so a problem with one channel cannot reach another.</p></div>
-<div><h3>Only the permissions it needs</h3><p>Sign-in asks for three YouTube permissions: upload, manage the channel's own videos, and read its analytics (read-only). It never asks for Gmail, Drive or contacts.</p></div>
+<div><h3>Only the permissions it needs</h3><p>Sign-in asks for three YouTube permissions: upload, manage the channel’s own videos, and read its analytics (read-only). It never asks for Gmail, Drive or contacts.</p></div>
 <div><h3>Credentials locked to the owner</h3><p>Sign-in tokens and app secrets stay on the machine in a folder only the owner can open (file permissions 600/700). They are never committed, backed up, printed or shared. A daily check alerts if those permissions ever change.</p></div>
-<div><h3>No third-party data</h3><p>AutoTube only accesses the operator's own channels. It does not read, store or act on anyone else's account or data. See the <a href="privacy.html">privacy policy</a>.</p></div>
+<div><h3>No third-party data</h3><p>AutoTube only accesses the operator’s own channels. It does not read, store or act on anyone else’s account or data. See the <a href="privacy.html">privacy policy</a>.</p></div>
 </div>
 
 <h3>Publishing</h3>
@@ -252,12 +203,12 @@ These are the safeguards built into it.</p>
 <div><h3>Comment replies with guardrails</h3><p>Replies to viewer comments are short and specific, may point to a timestamp or another video, and never contain links or contact details. Sensitive comments (crisis, legal, privacy, corrections) are never answered automatically; the operator handles them personally.</p></div>
 <div><h3>Upload audit log</h3><p>Every upload, visibility change and scheduled release is recorded with its time, channel, visibility, the flags used and what started it (the nightly run, the dashboard or a person). Refused attempts are logged too.</p></div>
 <div><h3>Quality gates before upload</h3><p>A video is uploaded only after every automatic check passes: length rules, layout, captions, audio levels and pacing. Script, scene plan and visuals each wait for approval.</p></div>
-<div><h3>Original work only</h3><p>Reference videos are studied for technique and never re-published. A check refuses to render or upload a video that repeats another video's title or content. Blocked downloads are never worked around.</p></div>
+<div><h3>Original work only</h3><p>Reference videos are studied for technique and never re-published. A check refuses to render or upload a video that repeats another video’s title or content. Blocked downloads are never worked around.</p></div>
 </div>
 
 <h3>Code and supply chain</h3>
 <div class="sec">
-<div><h3>Secret scanning</h3><p>Every commit and every publish of this page is scanned for keys and tokens: well-known token formats and the exact values of AutoTube's own credentials (compared by hash). A commit that contains one is blocked. The full history is re-scanned every week.</p></div>
+<div><h3>Secret scanning</h3><p>Every commit and every publish of this page is scanned for keys and tokens: well-known token formats and the exact values of AutoTube’s own credentials (compared by hash). A commit that contains one is blocked. The full history is re-scanned every week.</p></div>
 <div><h3>Pinned container images</h3><p>The speech, transcription and image services run from container images pinned to exact SHA-256 digests, with a lock file of checksums. An image cannot change silently under a moving tag.</p></div>
 <div><h3>Local processing</h3><p>Voices, transcripts, images and renders are all made on the local machine. Scripts and footage are not sent to paid cloud services for generation.</p></div>
 <div><h3>Dashboard is local only</h3><p>The control dashboard listens only on the machine itself (127.0.0.1), so other devices on the network cannot reach it. Its built-in assistant can only read; it cannot run commands or edit files, and is blocked from credential folders.</p></div>
@@ -265,38 +216,47 @@ These are the safeguards built into it.</p>
 
 <h3>Monitoring</h3>
 <div class="sec">
-<div><h3>Daily checks with alerts</h3><p>Once a day AutoTube checks disk space, credential permissions, container pins and every channel's sign-in. If something fails, it shows a desktop notification.</p></div>
-<div><h3>Sign-in health</h3><p>Each channel's sign-in is verified daily, and the dashboard shows its last refresh and any expiry date. Expiring or revoked sign-ins are flagged before they can break an upload.</p></div>
+<div><h3>Daily checks with alerts</h3><p>Once a day AutoTube checks disk space, credential permissions, container pins and every channel’s sign-in. If something fails, it shows a desktop notification.</p></div>
+<div><h3>Sign-in health</h3><p>Each channel’s sign-in is verified daily, and the dashboard shows its last refresh and any expiry date. Expiring or revoked sign-ins are flagged before they can break an upload.</p></div>
 <div><h3>Disk failsafe in four layers</h3><p>Renders no longer copy the asset library (the cause of two disk-full crashes in November, now covered by a test). Heavy jobs refuse to start when space is low. A live watchdog checks every 10 seconds and pauses jobs before the disk can fill. The virtual disk is compacted automatically when nothing is running.</p></div>
 <div><h3>Internet failsafe</h3><p>When the connection drops, uploads, publishing and the nightly run pause, and they resume by themselves when it is back. An interrupted upload continues from where it stopped instead of starting over or failing.</p></div>
-<div><h3>Public status</h3><p>The <a href="#status" onclick="show('status');return false">Status tab</a> shows whether each night's run published, with each channel's latest video.</p></div>
+<div><h3>Public status</h3><p>The <a href="#status" onclick="show('status');return false">Status tab</a> shows whether each night’s run published, with each channel’s latest video.</p></div>
 </div>
 
 <h3>Recovery and reporting</h3>
 <div class="sec">
 <div><h3>Encrypted off-machine backups</h3><p>Every week, scripts, configuration and documents are archived and verified, then encrypted with AES-256 and copied off the machine. Credentials are never included, and every archive is checked for them.</p></div>
 <div><h3>Safe cleanup</h3><p>Cleanup only removes data that can be regenerated, is a dry run unless confirmed, and never touches finished videos, configuration or credentials. Automated tests check that these protected files survive.</p></div>
-<div><h3>Incidents are written up</h3><p>When something goes wrong, the cause is measured, not guessed, and the fix and the lessons are recorded. Safeguards are then added so it can't happen silently again. Example: in November the disk filled twice; the cause was found by measurement and fixed at the root.</p></div>
-<div><h3>Report a vulnerability</h3><p>Please report problems privately through <a href="https://github.com/hammadashraf96/autotube/security/advisories/new">GitHub's private vulnerability reporting</a>. See the <a href="https://github.com/hammadashraf96/autotube/security/policy">security policy</a>.</p></div>
+<div><h3>Incidents are written up</h3><p>When something goes wrong, the cause is measured, not guessed, and the fix and the lessons are recorded. Safeguards are then added so it can’t happen silently again. Example: in November the disk filled twice; the cause was found by measurement and fixed at the root.</p></div>
+<div><h3>Report a vulnerability</h3><p>Please report problems privately through <a href="https://github.com/hammadashraf96/autotube/security/advisories/new">GitHub’s private vulnerability reporting</a>. See the <a href="https://github.com/hammadashraf96/autotube/security/policy">security policy</a>.</p></div>
+</div>
 </div>
 </section>
 
 <section class="panel" id="versions" role="tabpanel" aria-labelledby="t-versions" hidden>
+<div class="container">
 <h2>Version history</h2>
 <p>Every release of AutoTube, newest first. Each links to its full notes on GitHub.</p>
 <ul class="miles" id="ver-list"></ul>
 <p class="note" id="ver-updated"></p>
+</div>
 </section>
 
-<footer><a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms of service</a> · Questions: <a href="https://github.com/hammadashraf96/autotube/issues">open an issue</a></footer>
 </main>
+<footer class="foot"><div class="container"><p class="brand">AutoTube</p><p><a href="privacy.html">Privacy policy</a></p><p><a href="terms.html">Terms of service</a></p><p>Questions: <a href="https://github.com/hammadashraf96/autotube/issues">open an issue</a></p><p>Line drawing by <a href="https://github.com/lucasmarkes/hairline">Hairline</a></p></div></footer>
 <script>
 // tabs (remembers the last one in the address bar: #how)
 const tabs = [...document.querySelectorAll('[role=tab]')];
 function show(id) {
-	tabs.forEach((t) => { const on = t.getAttribute('aria-controls') === id; t.setAttribute('aria-selected', on); document.getElementById(t.getAttribute('aria-controls')).hidden = !on; });
+	tabs.forEach((t) => { const on = t.getAttribute('aria-controls') === id; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; document.getElementById(t.getAttribute('aria-controls')).hidden = !on; });
 }
-tabs.forEach((t) => t.addEventListener('click', () => { show(t.getAttribute('aria-controls')); history.replaceState(null, '', '#' + t.getAttribute('aria-controls')); }));
+tabs.forEach((t) => t.addEventListener('click', () => { show(t.getAttribute('aria-controls')); history.replaceState(null, '', '#' + t.getAttribute('aria-controls')); scrollTo(0, 0); }));
+tabs.forEach((t, i) => t.addEventListener('keydown', (ev) => {
+	const to = {ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1}[ev.key];
+	if (to === undefined) return;
+	ev.preventDefault(); const n = tabs[(to + tabs.length) % tabs.length]; n.focus(); n.click();
+}));
+show('overview');
 if (['#how', '#evolution', '#status', '#radar', '#security', '#versions'].includes(location.hash)) show(location.hash.slice(1));
 // versions tab (versions.json, written by tools/versions.py on every release)
 fetch('versions.json', {cache: 'no-store'}).then((r) => r.ok ? r.json() : null).then((d) => {
@@ -304,7 +264,7 @@ fetch('versions.json', {cache: 'no-store'}).then((r) => r.ok ? r.json() : null).
 	const e = (x) => String(x ?? '').replace(/[&<>"]/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 	document.getElementById('ver-list').innerHTML = d.versions.map((v) => `<li><time>${e(v.version)}</time><span class="ch">${e(v.date)}</span><br>${e(v.summary)} <a href="${e(v.url)}" target="_blank" rel="noopener">notes</a></li>`).join('');
 	document.getElementById('ver-updated').textContent = `Updated ${d.updated}.`;
-});
+}).catch(() => {});
 // status tab (status.json, refreshed with the stats by tools/site.py)
 fetch('status.json', {cache: 'no-store'}).then((r) => r.ok ? r.json() : null).then((d) => {
 	if (!d) return;
@@ -312,27 +272,27 @@ fetch('status.json', {cache: 'no-store'}).then((r) => r.ok ? r.json() : null).th
 	const nightsRan = d.ran.filter(Boolean).length;
 	document.getElementById('st-stats').innerHTML = `<div class="stat"><b>${d.uptime_pct}%</b><span>nightly uptime (${nightsRan} of the last ${d.nights.length} nights ran)</span></div>`
 		+ `<div class="stat"><b>${d.channels.reduce((n, c) => n + c.nights.filter(Boolean).length, 0)}</b><span>public videos published in ${d.nights.length} nights</span></div>`
-		+ `<div class="stat"><b>${d.checks && d.checks.last_run ? e(d.checks.last_run) : '—'}</b><span>last daily check${d.checks && d.checks.disk ? ` · disk ${e(d.checks.disk)} · security ${e(d.checks.security)}` : ''}</span></div>`;
+		+ `<div class="stat"><b>${d.checks && d.checks.last_run ? e(d.checks.last_run) : '—'}</b><span>last daily check${d.checks && d.checks.disk ? `, disk ${e(d.checks.disk)}, security ${e(d.checks.security)}` : ''}</span></div>`;
 	const fmt = (iso) => new Date(iso + 'T12:00:00').toLocaleDateString(undefined, {month: 'short', day: 'numeric'});
-	document.getElementById('st-grid').innerHTML = `<div class="st-row"><span></span><div class="st-dots st-head" style="font-size:.7em;white-space:nowrap">${d.nights.map((n, i) => `<span title="${e(n)}">${i % 3 ? '' : fmt(n)}</span>`).join('')}</div></div>`
+	document.getElementById('st-grid').innerHTML = `<div class="st-row"><span></span><div class="st-dots st-head">${d.nights.map((n, i) => `<span title="${e(n)}">${i % 3 ? '' : fmt(n)}</span>`).join('')}</div></div>`
 		+ d.channels.map((c) => `<div class="st-row"><b>${e(c.name)}</b><div class="st-dots">${c.nights.map((on, i) => `<i class="${on ? 'on' : ''}" title="night of ${e(d.nights[i])}: ${on ? 'published' : 'no new public video'}"></i>`).join('')}</div></div>`).join('');
-	document.getElementById('st-last').innerHTML = d.channels.filter((c) => c.last_upload).map((c) => `<a class="vid" href="${e(c.last_upload.url)}" target="_blank" rel="noopener"><span><small>${e(c.name)} · ${e(c.last_upload.date)}</small>${e(c.last_upload.title)}</span></a>`).join('');
+	document.getElementById('st-last').innerHTML = d.channels.filter((c) => c.last_upload).map((c) => `<a class="vid" href="${e(c.last_upload.url)}" target="_blank" rel="noopener"><span><small>${e(c.name)}, ${e(c.last_upload.date)}</small>${e(c.last_upload.title)}</span></a>`).join('');
 	document.getElementById('st-updated').textContent = `Updated ${d.updated}.`;
-});
+}).catch(() => {});
 // radar tab (radar.json, refreshed with the stats by tools/site.py: tools/radar.py export): mine vs competitors
 fetch('radar.json', {cache: 'no-store'}).then((r) => r.ok ? r.json() : null).then((d) => {
 	if (!d || !d.groups) return;
 	const e = (x) => String(x ?? '').replace(/[&<>"]/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 	const n = (x) => x == null ? '–' : Number(x).toLocaleString(), plus = (x) => x == null ? '–' : (x >= 0 ? '+' : '') + Number(x).toLocaleString();
 	const table = (rows, empty) => rows.length ? `<table><thead><tr><th>Channel</th><th class="num">Subscribers</th><th class="num">7 days</th><th class="num">Median views</th><th class="num">Uploads 30 d</th></tr></thead><tbody>${rows.map((c) => `<tr><td><a href="https://www.youtube.com/channel/${e(c.id)}" target="_blank" rel="noopener">${e(c.title)}</a></td><td class="num">${n(c.subs)}</td><td class="num">${plus(c.subs_7d)}</td><td class="num">${n(c.median_views)}</td><td class="num">${n(c.uploads_30d)}</td></tr>`).join('')}</tbody></table>` : `<p class="note">${empty}</p>`;
-	const outl = (rows) => rows.length ? `<table><thead><tr><th class="num">× median</th><th class="num">Views</th><th>Outlier video</th></tr></thead><tbody>${rows.map((o) => `<tr><td class="num"><b>${o.x}×</b></td><td class="num">${n(o.views)}</td><td><a href="https://youtu.be/${e(o.id)}" target="_blank" rel="noopener">${e(o.title)}</a><br><small class="note">${e(o.channel)} · ${o.age} days old</small></td></tr>`).join('')}</tbody></table>` : '<p class="note">No outliers of 3× or more in the last 90 days.</p>';
-	const vs = (label, p) => `<div class="stat"><b>${n(p[0])} <small style="font-size:.5em;color:var(--muted)">vs</small> ${n(p[1])}</b><span>${label}<br>mine vs competitors' median</span></div>`;
+	const outl = (rows) => rows.length ? `<table><thead><tr><th class="num">× median</th><th class="num">Views</th><th>Outlier video</th></tr></thead><tbody>${rows.map((o) => `<tr><td class="num"><b>${o.x}×</b></td><td class="num">${n(o.views)}</td><td><a href="https://youtu.be/${e(o.id)}" target="_blank" rel="noopener">${e(o.title)}</a><br><small class="note">${e(o.channel)}, ${o.age} days old</small></td></tr>`).join('')}</tbody></table>` : '<p class="note">No outliers of 3× or more in the last 90 days.</p>';
+	const vs = (label, p) => `<div class="stat"><b>${n(p[0])} <small>vs</small> ${n(p[1])}</b><span>${label}<br>mine vs competitors' median</span></div>`;
 	document.getElementById('rd-stats').innerHTML = `<div class="stat"><b>${n(d.channels)}</b><span>channels watched</span></div><div class="stat"><b>${n(d.videos)}</b><span>videos tracked</span></div><div class="stat"><b>${d.groups.length}</b><span>of our niches</span></div>`;
-	document.getElementById('rd-niches').innerHTML = d.groups.map((g) => `<h3>${e(g.name)} <span class="tag">${g.competitors.length} competitors</span></h3>
+	document.getElementById('rd-niches').innerHTML = d.groups.map((g) => `<h3>${e(g.name)} <small>${g.competitors.length} competitors</small></h3>
 		<div class="stats">${vs('Subscribers', g.compare.subs)}${vs('Median views per video', g.compare.median_views)}${vs('Uploads in 30 days', g.compare.uploads_30d)}</div>
 		<div class="rd-grid"><div class="rd-wrap"><h4>Mine</h4>${table(g.mine, 'No channel yet.')}<h4>My outliers</h4>${g.mine.length ? outl(g.my_outliers) : '<p class="note">–</p>'}</div>
 		<div class="rd-wrap"><h4>Competitors</h4>${table(g.competitors, 'None watched yet.')}<h4>Competitor outliers</h4>${outl(g.competitor_outliers)}</div></div>`).join('');
-	document.getElementById('rd-updated').textContent = `Updated ${d.updated}${d.compared_with ? ` · growth since ${d.compared_with}` : ' · growth appears after a week of snapshots'}.`;
+	document.getElementById('rd-updated').textContent = `Updated ${d.updated}${d.compared_with ? `, growth since ${d.compared_with}` : ', growth appears after a week of snapshots'}.`;
 }).catch(() => {});
 // channel stats (stats.json, refreshed nightly by tools/site.py)
 fetch('stats.json', {cache: 'no-store'}).then((r) => r.ok ? r.json() : null).then((d) => {
@@ -342,7 +302,7 @@ fetch('stats.json', {cache: 'no-store'}).then((r) => r.ok ? r.json() : null).the
 	document.getElementById('s-views').textContent = n(d.totals.views);
 	document.getElementById('s-subs').textContent = n(d.totals.subscribers);
 	document.getElementById('stats').hidden = false;
-	const u = document.getElementById('s-updated'); u.textContent = 'Updated ' + d.updated + ' · public videos only'; u.hidden = false;
+	const u = document.getElementById('s-updated'); u.textContent = 'Updated ' + d.updated + ', public videos only'; u.hidden = false;
 	for (const c of d.channels) {
 		const el = document.querySelector(`[data-channel="${c.name}"]`);
 		if (el) el.innerHTML = `<span><b>${n(c.videos)}</b> videos</span><span><b>${n(c.views)}</b> views</span><span><b>${n(c.subscribers)}</b> subscribers</span>`;
@@ -353,11 +313,19 @@ fetch('stats.json', {cache: 'no-store'}).then((r) => r.ok ? r.json() : null).the
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 fetch('evolution.json', {cache: 'no-store'}).then((r) => r.ok ? r.json() : null).then((d) => {
 	if (!d) return;
-	document.getElementById('miles').innerHTML = d.milestones.map((m) => `<li><time>${esc(m.date)}</time>${m.channel ? `<span class="ch">${esc(m.channel)} · </span>` : ''}${esc(m.text)}</li>`).join('');
-	document.getElementById('evo-videos').innerHTML = d.channels.map((c) => `<h3>${esc(c.name)} <span class="tag">${c.videos.length} videos</span></h3><div class="vids">` +
+	document.getElementById('miles').innerHTML = d.milestones.map((m) => `<li><time>${esc(m.date)}</time>${m.channel ? `<span class="ch">${esc(m.channel)}:</span> ` : ''}${esc(m.text)}</li>`).join('');
+	document.getElementById('evo-videos').innerHTML = d.channels.map((c) => `<h3>${esc(c.name)} <small>${c.videos.length} videos</small></h3><div class="vids">` +
 		c.videos.map((v) => `<a class="vid" href="https://youtu.be/${esc(v.id)}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg" alt="" loading="lazy"><span><small>${esc(v.date)}</small>${esc(v.title)}</span></a>`).join('') + '</div>').join('');
-	const u = document.getElementById('evo-updated'); u.textContent = 'Oldest first · updated ' + d.updated; u.hidden = false;
+	const u = document.getElementById('evo-updated'); u.textContent = 'Oldest first, updated ' + d.updated; u.hidden = false;
 }).catch(() => {});
+// the vault drawing loads when the Security tab is opened
+const vaultEl = document.getElementById('vault');
+new IntersectionObserver(async ([e], io) => {
+	if (!e.isIntersecting) return;
+	io.disconnect();
+	try { (await import('./vendor/hairline-vault.js')).vault(vaultEl, {theme: 'light', label: 'A vault door. Move the pointer around it to turn the dial.'}); }
+	catch { vaultEl.remove(); }
+}).observe(vaultEl);
 </script>
 </body>
 </html>
