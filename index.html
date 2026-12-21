@@ -370,7 +370,7 @@ const vaultEl = document.getElementById('vault');
 new IntersectionObserver(async ([e], io) => {
 	if (!e.isIntersecting) return;
 	io.disconnect();
-	try { (await import('./vendor/drawings-safety.js?v=1')).deposit(vaultEl, {theme: 'light', label: 'A row of safe-deposit boxes, one per channel. Only the one you point at opens.'}); }
+	try { (await import('./vendor/drawings-safety.js?v=2')).deposit(vaultEl, {theme: 'light', label: 'A row of safe-deposit boxes, one per channel. Only the one you point at opens.'}); }
 	catch { vaultEl.remove(); }
 }).observe(vaultEl);
 </script>
