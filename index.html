@@ -275,7 +275,7 @@ These are the safeguards built into it.</p></div><div class="figure-line" id="va
 </section>
 
 </main>
-<footer class="foot"><div class="container"><p class="brand">AutoTube</p><p><a href="privacy.html">Privacy policy</a></p><p><a href="terms.html">Terms of service</a></p><p>Questions: <a href="https://github.com/hammadashraf96/autotube/issues">open an issue</a></p><p>Line drawing by <a href="https://github.com/lucasmarkes/hairline">Hairline</a></p></div></footer>
+<footer class="foot"><div class="container"><p class="brand">AutoTube</p><p><a href="privacy.html">Privacy policy</a></p><p><a href="terms.html">Terms of service</a></p><p>Questions: <a href="https://github.com/hammadashraf96/autotube/issues">open an issue</a></p><p>Line drawings: our own, drawn on the <a href="https://github.com/lucasmarkes/hairline">Hairline</a> engine</p></div></footer>
 <script src="pick.js?v=1"></script>
 <script>
 // tabs (remembers the last one in the address bar: #how)
@@ -370,7 +370,7 @@ const vaultEl = document.getElementById('vault');
 new IntersectionObserver(async ([e], io) => {
 	if (!e.isIntersecting) return;
 	io.disconnect();
-	try { (await import('./vendor/hairline-vault.js')).vault(vaultEl, {theme: 'light', label: 'A vault door. Move the pointer around it to turn the dial.'}); }
+	try { (await import('./vendor/drawings-safety.js?v=1')).deposit(vaultEl, {theme: 'light', label: 'A row of safe-deposit boxes, one per channel. Only the one you point at opens.'}); }
 	catch { vaultEl.remove(); }
 }).observe(vaultEl);
 </script>
