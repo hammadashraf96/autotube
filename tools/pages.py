@@ -121,7 +121,7 @@ page("security", "Security | AutoTube", "How AutoTube keeps my channels apart an
 <h2>What keeps it safe</h2><div data-tabs="Safeguards">{guards}</div>''', "security")
 
 # ---- the two policies: the words are the ones Google was given, so they change only when the policy does
-page("privacy", "AutoTube privacy policy", "What AutoTube, a private tool for its owner’s own YouTube channels, can access and how that is used.", '''<div><h1>Privacy policy</h1>
+page("privacy", "AutoTube privacy policy", "What AutoTube, a private tool for its owner’s own YouTube channels, can access and how that is used.", '''<div><h1>AutoTube privacy policy</h1>
 <p class="note">Last updated: 5 November 2026</p>
 <h2>Who uses AutoTube</h2>
 <p>AutoTube is used only by its owner, for the owner’s own YouTube channels. It is not offered to other people.</p>
@@ -133,7 +133,7 @@ page("privacy", "AutoTube privacy policy", "What AutoTube, a private tool for it
 <h2>Removing access</h2>
 <p>Access can be revoked at any time at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</p>
 <p>Contact: <a href="https://github.com/hammadashraf96/autotube/issues">open an issue</a>.</p></div>''', cls="doc")
-page("terms", "AutoTube terms of service", "The terms of AutoTube, a private tool for its owner’s own YouTube channels.", '''<div><h1>Terms of service</h1>
+page("terms", "AutoTube terms of service", "The terms of AutoTube, a private tool for its owner’s own YouTube channels.", '''<div><h1>AutoTube terms of service</h1>
 <p class="note">Last updated: 5 November 2026</p>
 <p>AutoTube is a personal tool used only by its owner to manage the owner’s own YouTube channels. It is provided as is, without warranty. Use of YouTube through AutoTube is subject to the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>.</p>
 <p>See also the <a href="privacy.html">privacy policy</a>.</p></div>''', cls="doc")
