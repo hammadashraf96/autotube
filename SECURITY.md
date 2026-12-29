@@ -20,13 +20,13 @@ If credentials could be affected, they are revoked and reissued first.
 ## Scope
 
 - This landing page (`hammadashraf96.github.io/autotube`): content, links, the published stats files.
-- How AutoTube handles its Google sign-ins and uploads, as described on the page's Security tab.
+- How AutoTube handles its Google sign-ins and uploads, as described on its Security page.
 
 Out of scope: YouTube and Google services themselves (report those to Google), and social-engineering attempts.
 
 ## How AutoTube is kept safe
 
-Summarised on the landing page's [Security tab](https://hammadashraf96.github.io/autotube/#security):
+Summarised on the landing page's [Security page](https://hammadashraf96.github.io/autotube/security.html):
 least-privilege YouTube permissions per channel, credentials kept only on the operator's machine with owner-only file
 permissions, secret scanning on every commit and site publish, private-by-default uploads with an audit log,
 digest-pinned container images, a disk failsafe, and encrypted off-machine backups.

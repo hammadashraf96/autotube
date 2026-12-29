@@ -1,71 +1,46 @@
-<p align="center"><img src="docs/banner.svg" alt="AutoTube: landing page, live stats and policies for my YouTube publishing tool" width="100%"></p>
+<p align="center"><a href="https://hammadashraf96.github.io/autotube/"><img src="docs/banner.svg" alt="AutoTube, spelled in glass pipes" width="100%"></a></p>
 
-<p align="center">
-  <a href="https://hammadashraf96.github.io/autotube/"><img alt="Live site" src="https://img.shields.io/badge/Live%20site-hammadashraf96.github.io%2Fautotube-f5d90a?style=for-the-badge&logo=github&logoColor=black"></a>
-</p>
-<p align="center">
-  <img alt="Channels" src="https://img.shields.io/badge/channels-3-22d3ee">
-  <img alt="Updates" src="https://img.shields.io/badge/updates-automatic-4ade80">
-  <img alt="Hosting" src="https://img.shields.io/badge/hosting-GitHub%20Pages-1d3557?logo=github">
-  <img alt="No secrets" src="https://img.shields.io/badge/credentials%20in%20repo-none-555">
-</p>
+**AutoTube** is the private tool I use to make animated explainers and short films and publish them to my own YouTube channels.
+This repository is only its public website: what the tool does, how the channels are doing, and the privacy policy and terms that YouTube asks for.
+The tool itself lives in a separate, private repository.
 
-**AutoTube** is the private tool I use to publish my own animated explainers and short films to YouTube.
-This repository is only its **public face**: the landing page, privacy policy and terms that YouTube's API requires,
-plus live channel stats. The production pipeline lives in a separate private repo.
+**The site:** [hammadashraf96.github.io/autotube](https://hammadashraf96.github.io/autotube/)
 
-## 📺 The channels
+## The idea
 
-<table>
-<tr>
-<td align="center" width="33%"><img src="img/logo_minds_sketch.png" width="110" alt="The Minds Sketch logo"><br><b>The Minds Sketch</b><br><sub>Psychology explainers as paper collage</sub></td>
-<td align="center" width="33%"><img src="img/logo_coinwise.png" width="110" alt="Coinwise Sketch logo"><br><b>Coinwise Sketch</b><br><sub>Money lessons on an editorial desk</sub></td>
-<td align="center" width="33%"><img src="img/logo_tiny_streak.png" width="110" alt="Tiny Streak logo"><br><b>Tiny Streak</b><br><sub>Short films with Pip</sub></td>
-</tr>
-</table>
+A tube post. Every video is a capsule that travels through glass pipes, from an idea to one of four channels. On
+[How it works](https://hammadashraf96.github.io/autotube/how.html) you can send one through yourself and say yes or no at the three valves where the work stops for approval.
 
-## 🎭 Meet the characters
+| Page | What is on it |
+|---|---|
+| `index.html` | The name in pipes, and the four channels |
+| `channels.html` | The Minds Sketch, Coinwise Sketch, Tiny Streak and Outlasted It |
+| `how.html` | The path of a video, to try |
+| `growth.html` | Then and now, every public video, milestones |
+| `status.html` | Which nights a video went out |
+| `radar.html` | My channels next to the ones I watch |
+| `security.html` | How the channels are kept apart and the sign-ins safe |
+| `versions.html` | Every release |
+| `privacy.html`, `terms.html` | The two policies. Google knows them by these addresses, so they stay where they are |
 
-<table>
-<tr>
-<td align="center" width="25%"><img src="img/nora.jpg" width="160" alt="Nora"><br><b>Nora</b></td>
-<td align="center" width="25%"><img src="img/sam.jpg" width="160" alt="Sam"><br><b>Sam</b></td>
-<td align="center" width="25%"><img src="img/leo.jpg" width="160" alt="Leo"><br><b>Leo</b></td>
-<td align="center" width="25%"><img src="img/pip.jpg" width="160" alt="Pip"><br><b>Pip</b></td>
-</tr>
-</table>
+## Changing it
 
-## 🔁 How the page stays up to date
+Words and page layout are in `tools/pages.py`, the look is in `style.css`, and each page has its own small script. After a change:
 
-```mermaid
-flowchart LR
-    A["🎬 Private pipeline<br/>script → narration → render → QA → upload"] --> B["📊 Collect channel stats<br/>& nightly run status"]
-    B --> C["🔐 Secret scan<br/>of the site folder"]
-    C --> D["⬆️ Commit 'Site update'<br/>to this repo"]
-    D --> E["🌐 GitHub Pages<br/>republishes the site"]
+```
+python3 tools/pages.py
 ```
 
-Commits titled **"Site update YYYY-MM-DD"** come from that pipeline. It pulls first and never deletes files,
-so hand-made changes here (like this README) are safe.
+That writes all pages again. There is nothing to install and nothing to build.
 
-## 📁 What's in here
+`tubes.js` draws the pipes, the brass and the capsules, and spells the name; `site.js` holds what several pages share.
 
-| File | What it is |
-|---|---|
-| `index.html` | Landing page: channels, characters, how a video is made, growth, milestones, status |
-| `privacy.html` · `terms.html` | Privacy policy and terms of service |
-| `stats.json` | Videos, views and subscribers per channel (auto-updated) |
-| `status.json` | Whether the nightly run succeeded, last 14 nights (auto-updated) |
-| `versions.json` · `evolution.json` · `radar.json` | Version history, style evolution and topic radar shown on the page |
-| `img/` | Channel logos, characters and style samples |
-| `SECURITY.md` | How to report a security problem privately |
+The numbers come from `stats.json`, `status.json`, `evolution.json`, `radar.json` and `versions.json`. The private tool writes those
+and sends them here in commits called "Site update". It sends data and photos only, never pages.
 
-<sub>No credentials, user data or pipeline code are stored in this repository.</sub>
+## Credits and permission
 
-## Site design
+The design, the drawings and the scripts are my own work, made for this site. The characters and film stills are from my channels.
+The fonts are Sofia Sans and Sofia Sans Extra Condensed by the Sofia Sans Project Authors, under the SIL Open Font License (`fonts/OFL-sofia-sans.txt`).
 
-The page in `index.html` and `style.css` uses a theme adapted from Paste-up in [Hallmark](https://github.com/Nutlope/hallmark) (MIT) and a token scale after [Astryx](https://github.com/meta/astryx) (MIT). The line drawing is this site's own, drawn on the engine of [Hairline](https://github.com/lucasmarkes/hairline) (MIT, license in `vendor/`); see Drawings below. Fonts are self-hosted (SIL Open Font License).
-
-## Drawings
-
-The line drawings in `vendor/drawings-safety.js` were made for this site. They are not covered by this repository's license: (c) 2026 Hammad Ashraf, all rights reserved. They are drawn on the core of [Hairline](https://github.com/lucasmarkes/hairline) by Lucas Marques, which is MIT licensed (see `vendor/hairline.LICENSE`).
+All rights reserved: see [LICENSE](LICENSE). If you would like to use something, [ask me](https://hammadashraf96.github.io/#contact).
