@@ -30,7 +30,7 @@ def page(name, title, desc, body, script="", cls="", base="", index=True):
 <main id="main" class="wrap">
 {body}
 </main>
-<footer class="foot"><div class="wrap"><p>© 2026 Hammad Ashraf. All rights reserved: use by permission only.</p><ul><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms of service</a></li><li><a href="https://github.com/hammadashraf96/autotube/issues">Report a problem</a></li><li><a href="https://hammadashraf96.github.io/#contact">Ask for permission</a></li><li><a href="https://hammadashraf96.github.io/">My other work</a></li></ul></div></footer>
+<footer class="foot"><div class="wrap"><p>© 2026 Hammad Ashraf. This website’s design and code: free for people and small teams, paid for larger companies.</p><ul><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms of service</a></li><li><a href="https://github.com/hammadashraf96/autotube/issues">Report a problem</a></li><li><a href="https://github.com/hammadashraf96/autotube/blob/main/LICENSE">License and price</a></li><li><a href="https://hammadashraf96.github.io/">My other work</a></li></ul></div></footer>
 {f'<script type="module" src="{script}.js?v={V}"></script>' if script else ""}
 </body>
 </html>
