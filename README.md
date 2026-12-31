@@ -38,9 +38,9 @@ That writes all pages again. There is nothing to install and nothing to build.
 The numbers come from `stats.json`, `status.json`, `evolution.json`, `radar.json` and `versions.json`. The private tool writes those
 and sends them here in commits called "Site update". It sends data and photos only, never pages.
 
-## Credits and permission
+## Credits and license
 
 The design, the drawings and the scripts are my own work, made for this site. The characters and film stills are from my channels.
 The fonts are Sofia Sans and Sofia Sans Extra Condensed by the Sofia Sans Project Authors, under the SIL Open Font License (`fonts/OFL-sofia-sans.txt`).
 
-All rights reserved: see [LICENSE](LICENSE). If you would like to use something, [ask me](https://hammadashraf96.github.io/#contact).
+This website's design, drawings and code: free for a person or freelancer (paid work included), a company of 3 people or fewer, and a nonprofit. A company of 4 or more needs a license: $25 a month for each person who uses it, no minimum. [Write to buy one](https://hammadashraf96.github.io/#contact). The AutoTube program is private and not offered, and the characters and stills may not be reused. The full terms are in [LICENSE](LICENSE).
